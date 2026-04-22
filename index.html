@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈汝婷 · 个人简历</title>
+<style>
+/* ===================== CSS变量 & 全局重置 ===================== */
+:root {
+  --primary: #3b82f6;       /* 主色：活力蓝 */
+  --primary-light: #eff6ff; /* 主色浅底 */
+  --accent: #f97316;        /* 强调色：橙 */
+  --text-dark: #1e293b;
+  --text-mid: #475569;
+  --text-light: #94a3b8;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --nav-h: 64px;
+  --radius: 12px;
+  --shadow: 0 2px 16px rgba(59,130,246,0.08);
+  --transition: 0.25s ease;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ===================== 顶部导航栏 ===================== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+  z-index: 100;
+  box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+}
+.nav-brand {
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 1px;
+}
+.nav-links {
+  display: flex; gap: 4px; list-style: none;
+}
+.nav-links li a {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+  cursor: pointer;
+}
+.nav-links li a:hover { background: var(--primary-light); color: var(--primary); }
+.nav-links li a.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+/* 移动端汉堡菜单 */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+/* 移动端下拉菜单 */
+.mobile-menu {
+  display: none;
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 5vw;
+  z-index: 99;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a {
+  display: block; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-mid); text-decoration: none;
+  font-size: 0.95rem;
+  transition: color var(--transition);
+}
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a.active { color: var(--primary); font-weight: 600; }
+
+/* ===================== 主内容区 ===================== */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 32px) 5vw 60px;
+}
+
+/* 页面区块：默认隐藏，active时显示 */
+.page-section {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+.page-section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================== 通用卡片 ===================== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  transition: box-shadow var(--transition);
+}
+.card:hover { box-shadow: 0 4px 24px rgba(59,130,246,0.13); }
+
+/* 区块标题 */
+.section-title {
+  font-size: 1.25rem; font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary-light);
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px; height: 18px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+/* ===================== 首页 / 个人简介 ===================== */
+.hero {
+  display: flex; align-items: center; gap: 36px;
+  flex-wrap: wrap;
+}
+/* 头像容器 */
+.avatar-wrap {
+  flex-shrink: 0;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--primary);
+  box-shadow: 0 0 0 6px var(--primary-light);
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+/* 头像占位（无图时显示首字母） */
+.avatar-placeholder {
+  font-size: 2.5rem; font-weight: 700;
+  color: var(--primary);
+  user-select: none;
+}
+/* 头像图片优化：新增淡入动效 */
+.avatar-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  position: absolute; top: 0; left: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.avatar-wrap img.loaded {
+  opacity: 1;
+}
+.hero-info { flex: 1; min-width: 200px; }
+.hero-name {
+  font-size: 2rem; font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.hero-target {
+  font-size: 1rem; color: var(--primary);
+  font-weight: 600; margin-bottom: 10px;
+}
+.hero-tag {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--primary-light), #fff7ed);
+  border: 1px solid #bfdbfe;
+  color: var(--text-mid);
+  font-size: 0.88rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.hero-contacts {
+  display: flex; flex-wrap: wrap; gap: 12px;
+}
+.contact-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.9rem; color: var(--text-mid);
+  background: var(--bg);
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.contact-item .icon { font-size: 1rem; }
+
+/* 快速概览数字 */
+.stats-row {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  margin-top: 8px;
+}
+.stat-item {
+  flex: 1; min-width: 120px;
+  background: var(--primary-light);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  text-align: center;
+  border: 1px solid #bfdbfe;
+}
+.stat-num {
+  font-size: 1.6rem; font-weight: 800;
+  color: var(--primary);
+  display: block;
+}
+.stat-label { font-size: 0.8rem; color: var(--text-mid); }
+
+/* ===================== 经历时间线 ===================== */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 7px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--primary), #bfdbfe);
+  border-radius: 2px;
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 28px;
+  padding-left: 20px;
+}
+.tl-item:last-child { margin-bottom: 0; }
+/* 时间线圆点 */
+.tl-item::before {
+  content: '';
+  position: absolute; left: -17px; top: 6px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.tl-header {
+  display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: 8px;
+  margin-bottom: 6px;
+}
+.tl-company {
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--text-dark);
+}
+.tl-role {
+  font-size: 0.85rem; font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+.tl-date {
+  font-size: 0.82rem; color: var(--text-light);
+  margin-left: auto;
+}
+.tl-list {
+  list-style: none;
+  padding: 0;
+}
+.tl-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.92rem;
+  color: var(--text-mid);
+  margin-bottom: 5px;
+  line-height: 1.65;
+}
+.tl-list li::before {
+  content: '▸';
+  position: absolute; left: 0;
+  color: var(--primary);
+  font-size: 0.8rem;
+  top: 2px;
+}
+.tl-list li b { color: var(--text-dark); font-weight: 600; }
+.highlight {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ===================== 教育背景 ===================== */
+.edu-card {
+  display: flex; align-items: flex-start; gap: 20px;
+}
+.edu-icon {
+  width: 52px; height: 52px; flex-shrink: 0;
+  background: var(--primary-light);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+}
+.edu-info h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); }
+.edu-info .edu-sub {
+  font-size: 0.9rem; color: var(--primary); font-weight: 600;
+  margin: 2px 0 6px;
+}
+.edu-info .edu-date { font-size: 0.82rem; color: var(--text-light); margin-bottom: 8px; }
+.edu-courses {
+  font-size: 0.88rem; color: var(--text-mid);
+  background: var(--bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-left: 3px solid var(--primary);
+}
+
+/* ===================== 技能特长 ===================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.skill-group h4 {
+  font-size: 0.9rem; font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.skill-group h4 .g-icon { font-size: 1.1rem; }
+.skill-bar-wrap { margin-bottom: 10px; }
+.skill-bar-label {
+  display: flex; justify-content: space-between;
+  font-size: 0.85rem; color: var(--text-mid);
+  margin-bottom: 4px;
+}
+.skill-bar-bg {
+  height: 7px; background: var(--border);
+  border-radius: 4px; overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #60a5fa);
+  border-radius: 4px;
+  width: 0; /* JS动画驱动 */
+  transition: width 0.9s cubic-bezier(.4,0,.2,1);
+}
+/* 软技能标签 */
+.soft-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.soft-tag {
+  font-size: 0.83rem;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+  font-weight: 500;
+}
+.soft-tag.orange {
+  background: #fff7ed; color: var(--accent);
+  border-color: #fed7aa;
+}
+
+/* ===================== 证书 / 荣誉 ===================== */
+.honor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.honor-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex; align-items: flex-start; gap: 12px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.honor-item:hover {
+  box-shadow: 0 4px 16px rgba(59,130,246,0.12);
+  transform: translateY(-2px);
+}
+.honor-icon { font-size: 1.8rem; flex-shrink: 0; }
+.honor-text h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+.honor-text p { font-size: 0.82rem; color: var(--text-light); }
+
+/* ===================== 飞书文档卡片样式 ===================== */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.portfolio-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  text-decoration: none;
+  color: inherit;
+}
+.portfolio-card:hover {
+  box-shadow: 0 8px 24px rgba(59,130,246,0.15);
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+/* ===================== 响应式 ===================== */
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { flex-direction: column; align-items: center; text-align: center; }
+  .hero-contacts { justify-content: center; }
+  .stats-row { gap: 10px; }
+  .card { padding: 20px 16px; }
+  .tl-date { margin-left: 0; width: 100%; }
+  .edu-card { flex-direction: column; }
+  .hero-name { font-size: 1.6rem; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== 顶部导航 ===================== -->
+<nav>
+  <div class="nav-brand">陈汝婷</div>
+  <!-- PC端导航 -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" class="active" data-target="home">首页</a></li>
+    <li><a href="#" data-target="experience">工作经历</a></li>
+    <li><a href="#" data-target="education">教育背景</a></li>
+    <li><a href="#" data-target="skills">技能特长</a></li>
+    <li><a href="#" data-target="honors">证书荣誉</a></li>
+    <li><a href="#" data-target="portfolio">项目作品集</a></li>
+  </ul>
+  <!-- 移动端汉堡按钮 -->
+  <div class="hamburger" id="hamburger" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- 移动端下拉菜单 -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" class="active" data-target="home">🏠 首页</a>
+  <a href="#" data-target="experience">💼 工作经历</a>
+  <a href="#" data-target="education">🎓 教育背景</a>
+  <a href="#" data-target="skills">⚡ 技能特长</a>
+  <a href="#" data-target="honors">🏆 证书荣誉</a>
+  <a href="#" data-target="portfolio">📁 项目作品集</a>
+</div>
+
+<main>
+  <!-- 首页 -->
+  <section id="home" class="page-section active">
+    <div class="card">
+      <div class="hero">
+        <!-- 头像 -->
+        <div class="avatar-wrap" id="avatarWrap">
+          <span class="avatar-placeholder" id="avatarPlaceholder">陈</span>
+          <img id="avatarImg" alt="陈汝婷头像" src="D:\学校\实习\简历\图片\850a4f9f4783edf66ec4690d28700c9e.jpg">
+        </div>
+        <div class="hero-info">
+          <div class="hero-name">陈汝婷</div>
+          <div class="hero-target">🎯 求职意向：跨境电商运营 / 亚马逊助理 / 国内电商运营</div>
+          <div class="hero-tag">📊 数据驱动的电商运营人 · 1年+实战经验 · 内容增长 × 商品运营 × SEO</div>
+          <div class="hero-contacts">
+            <span class="contact-item"><span class="icon">📞</span>18986449867</span>
+            <span class="contact-item"><span class="icon">✉️</span>3499716379@qq.com</span>
+            <span class="contact-item"><span class="icon">🎓</span>湖北工业大学 · 会计学</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">核心成果一览</div>
+      <div class="stats-row">
+        <div class="stat-item"><span class="stat-num">150万+</span><span class="stat-label">小红书累计曝光量</span></div>
+        <div class="stat-item"><span class="stat-num">2600+</span><span class="stat-label">SEO商品数据打标</span></div>
+        <div class="stat-item"><span class="stat-num">77家</span><span class="stat-label">独立站质检交付</span></div>
+        <div class="stat-item"><span class="stat-num">TOP3</span><span class="stat-label">三创赛商业潜力奖</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">关于我</div>
+      <p style="color:var(--text-mid);font-size:0.95rem;line-height:1.9;">
+        湖北工业大学会计学本科毕业生，具备 <b>1年以上</b> 互联网大厂及电商运营实操经验，
+        先后在 <b>识货App、小满科技、网易新闻</b> 完成商品运营、独立站SEO、内容增长等多维度实习。
+        擅长以数据驱动决策，熟悉电商全链路运营逻辑（站内转化 × 站外引流），
+        对商品信息高度敏感，具备极强的细节把控力与跨部门协同能力。
+        英语六级（CET-6）466分，可流畅阅读海外平台规则文档。
+      </p>
+    </div>
+  </section>
+
+  <!-- 工作经历 -->
+  <section id="experience" class="page-section">
+    <div class="card">
+      <div class="section-title">实习经历</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-header">
+            <span class="tl-company">识货 App</span><span class="tl-role">商品运营</span><span class="tl-date">2025.11 — 2026.02</span>
+          </div>
+          <ul class="tl-list">
+            <li><b>Listing全流程优化：</b>负责 <span class="highlight">45个</span> 核心SKU库搭建，熟练掌握标题SEO、主图/详情页优化；通过信息合规巡检将商品展示准确率拉升至 <span class="highlight">90%</span>。</li>
+            <li><b>外部流量截流：</b>主导平台活动提报与优惠券配置，通过站外流量闭环转化策略，实现精准流量回流 <span class="highlight">5%</span>，带动点击率(CTR)提升 <span class="highlight">6%</span>，售卖率提升 <span class="highlight">3%</span>。</li>
+            <li><b>竞品数据监控：</b>拆解流量-转化数据模型，定期完成 <span class="highlight">30余个</span> 竞品策略分析报表，优化了店铺整体转化路径，内容发布成功率提升 <span class="highlight">20%</span>。</li>
+            <li><b>内容策划与用户增长：</b>负责小红书渠道内容选题与排期，累计笔记曝光量超 <span class="highlight">150万</span>（单篇爆款 <span class="highlight">80万+</span>），带动账号粉丝增长 <span class="highlight">15%</span>，互动率提升 <span class="highlight">8%</span>。</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-header">
+            <span class="tl-company">小满科技</span><span class="tl-role">产品运营助理</span><span class="tl-date">2025.06 — 2025.08</span>
+          </div>
+          <ul class="tl-list">
+            <li><b>跨境独立站质检：</b>完成 <span class="highlight">77家</span> 外贸独立站上线前的跨端(PC/移动端)链接审查，修复死链与UI偏离问题，保障交付评级质量。</li>
+            <li><b>SEO基建与精准打标：</b>完成 <span class="highlight">2600+条</span> 商品数据结构化清洗与打标，严控"标题-小标题-图片-详情内容"四位一体高精准匹配；通过在Title/Meta标签中布局核心关键词，有效提升Google搜索引擎抓取效率与权重，助力独立站海外引流。</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-header">
+            <span class="tl-company">网易新闻</span><span class="tl-role">内容运营（小红书增长）</span><span class="tl-date">2024.09 — 2024.11</span>
+          </div>
+          <ul class="tl-list">
+            <li><b>敏锐热点截流：</b>实时监测小红书平台流行趋势，建立"热点-选题-内容"快反机制；成功捕捉高频社交话题，实现单篇笔记曝光突破 <span class="highlight">800,000+</span>，总曝光量超 <span class="highlight">150万</span>。</li>
+            <li><b>构建漏斗式引流模型：</b>确立"搜索关键词权重(SEO)+强点击视觉+价值型首句"的流量分发策略，实现账号互动率提升 <span class="highlight">8%</span>，粉丝转化率增长 <span class="highlight">15%</span>。</li>
+            <li><b>用户画像拆解：</b>通过后台数据分析爆款笔记后的用户评论分布，反向修正后续内容关键词策略，增强内容粘性。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">项目经历</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-header">
+            <span class="tl-company">企业综合实训</span><span class="tl-role">业务统筹与采购运营负责人</span><span class="tl-date">2025.04 — 2025.05</span>
+          </div>
+          <ul class="tl-list">
+            <li><b>动态库存管理：</b>主导大型实训物资的收支核算与动态监控；建立安全库存预警机制，确保 <span class="highlight">100+人</span> 规模项目物资保障"零断货、零积压"。</li>
+            <li><b>跨部门高效协同：</b>作为核心中台，实时对接财务、行政及多方外部供应商；成功协调跨职能团队实现高效协作，展现极强的项目执行力。</li>
+            <li><b>数据复盘与优化：</b>基于实训各环节损耗率进行数据建模，产出库存优化分析报告，有效降低物资浪费率 <span class="highlight">10%</span>。</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-header">
+            <span class="tl-company">"三创赛" 健康饮食AI应用研发</span><span class="tl-role">运营核心成员</span><span class="tl-date">2023.12 — 2024.03</span>
+          </div>
+          <ul class="tl-list">
+            <li><b>商业变现闭环：</b>针对大健康赛道主导全流程市场调研并产出报告，策划从0到1的电商落地增长方案，获评全校 <span class="highlight">TOP3最具商业潜力奖</span>。</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-header">
+            <span class="tl-company">个人电商运营实践（闲鱼）</span><span class="tl-role">独立运营</span><span class="tl-date">自主实操</span>
+          </div>
+          <ul class="tl-list">
+            <li><b>全流程独立运营：</b>自主完成选品、上架、售前咨询、售后全流程，累计售出商品 <span class="highlight">19件</span>，总交易额 <span class="highlight">2000+元</span>。</li>
+            <li><b>转化优化实操：</b>通过标题关键词布局（SEO）、主图视觉优化、详情页价值描述三大核心动作，有效提升商品曝光、咨询量与成交转化率。</li>
+            <li><b>用户思维运营：</b>根据平台流量逻辑调整运营策略，具备基础电商转化思维与独立销售执行能力。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教育背景 -->
+  <section id="education" class="page-section">
+    <div class="card">
+      <div class="section-title">教育背景</div>
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-info">
+          <h3>湖北工业大学</h3>
+          <div class="edu-sub">会计学 · 全日制统招本科</div>
+          <div class="edu-date">📅 2022.09 — 2026.06</div>
+          <div class="edu-courses">
+            <b>主修课程：</b>统计学、商务智能数据分析、财务分析、战略管理、内部控制、资本运营、税法、大学英语
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技能特长 -->
+  <section id="skills" class="page-section">
+    <div class="card">
+      <div class="section-title">硬技能</div>
+      <div class="skills-grid" id="skillBars">
+        <div class="skill-group">
+          <h4><span class="g-icon">📊</span>电商运营</h4>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Listing/SEO优化</span><span>90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>竞品数据分析</span><span>85%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>内容增长运营</span><span>88%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88%"></div></div></div>
+        </div>
+        <div class="skill-group">
+          <h4><span class="g-icon">💻</span>工具软件</h4>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Excel(数据透视/VLOOKUP)</span><span>90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>SQL/Tableau</span><span>70%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="70%"></div></div></div>
+          <div class="skill-bar-wrap"><div class="skill-bar-label"><span>英语读写</span><span>80%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80%"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">软技能</div>
+      <div class="soft-tags">
+        <span class="soft-tag">数据敏感</span><span class="soft-tag">细节把控</span><span class="soft-tag">跨部门协同</span>
+        <span class="soft-tag">热点捕捉</span><span class="soft-tag orange">快速学习</span><span class="soft-tag orange">执行力强</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 证书荣誉 -->
+  <section id="honors" class="page-section">
+    <div class="card">
+      <div class="section-title">证书 & 荣誉</div>
+      <div class="honor-grid">
+        <div class="honor-item"><div class="honor-icon">📜</div><div class="honor-text"><h4>大学英语六级（CET-6）</h4><p>466分 | 具备英文读写能力</p></div></div>
+        <div class="honor-item"><div class="honor-icon">🏆</div><div class="honor-text"><h4>三创赛商业潜力奖</h4><p>校级TOP3 | 运营核心成员</p></div></div>
+        <div class="honor-item"><div class="honor-icon">📊</div><div class="honor-text"><h4>计算机办公软件证书</h4><p>熟练Office办公套件</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目作品集（飞书文档卡片） -->
+  <section id="portfolio" class="page-section">
+    <div class="card">
+      <div class="section-title">项目作品集</div>
+      <div class="portfolio-grid">
+        <a href="https://vcno6sxraczr.feishu.cn/docx/C6wBd5uKKoXub7xdFLUclrdFnug" target="_blank" class="portfolio-card">
+          <div style="font-size: 2rem; margin-bottom: 12px;">📑</div>
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">个人作品集文档</h3>
+          <p style="font-size: 0.9rem; color: var(--text-mid); line-height: 1.6;">点击跳转查看完整个人项目作品集与详细成果展示</p>
+          <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">立即查看 →</span>
+        </a>
+        <a href="https://vcno6sxraczr.feishu.cn/wiki/DtOewEyV9ige4hkPJC1c2xbenqb" target="_blank" class="portfolio-card">
+          <div style="font-size: 2rem; margin-bottom: 12px;">📋</div>
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 8px;">项目成果知识库</h3>
+          <p style="font-size: 0.9rem; color: var(--text-mid); line-height: 1.6;">点击跳转查看项目全流程复盘与核心数据沉淀</p>
+          <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">立即查看 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// 导航切换 + 菜单交互
+const navLinks = document.querySelectorAll('#navLinks a[data-target], #mobileMenu a[data-target]');
+const sections = document.querySelectorAll('.page-section');
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    mobileMenu.classList.remove('open');
+    navLinks.forEach(l => l.classList.remove('active'));
+    sections.forEach(s => s.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById(this.getAttribute('data-target')).classList.add('active');
+  });
+});
+
+hamburger.addEventListener('click', function() {
+  mobileMenu.classList.toggle('open');
+});
+
+// 技能条动画 + 头像加载
+document.addEventListener('DOMContentLoaded', function() {
+  // 技能条
+  document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+    bar.style.width = bar.getAttribute('data-width');
+  });
+
+  // 头像
+  const avatarImg = document.getElementById('avatarImg');
+  const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+  avatarImg.onload = () => { avatarImg.classList.add('loaded'); avatarPlaceholder.style.display='none'; };
+  avatarImg.onerror = () => { avatarImg.classList.remove('loaded'); avatarPlaceholder.style.display='block'; };
+  if(avatarImg.complete) avatarImg.onload();
+});
+</script>
+</body>
+</html>
